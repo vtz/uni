@@ -1,0 +1,1057 @@
+{
+  "metadata": {
+    "data_collected_at": "2026-02-03T00:00:00Z",
+    "data_year": 2026,
+    "state": "FL",
+    "collector_agent_version": "1.1",
+    "notes": "Dados corrigidos com base em fontes oficiais (sites de admissão, Florida Board of Governors, OSFA). Ciclo 2025-2026."
+  },
+  "bright_futures": {
+    "florida_academic_scholars": {
+      "short_name": "FAS",
+      "coverage": "100% tuition + $300/semestre",
+      "gpa_required": 3.5,
+      "sat_required": 1330,
+      "act_required": 29,
+      "service_hours_options": {
+        "volunteer_hours": 100,
+        "paid_work_hours": 100,
+        "combined_hours": 100
+      },
+      "high_school_credits_required": 16
+    },
+    "florida_medallion_scholars": {
+      "short_name": "FMS",
+      "coverage": "75% tuition",
+      "gpa_required": 3.0,
+      "sat_required": 1190,
+      "act_required": 24,
+      "service_hours_options": {
+        "volunteer_hours": 75,
+        "paid_work_hours": 100,
+        "combined_hours": 100
+      },
+      "high_school_credits_required": 16
+    },
+    "application_window": "October 1 - August 31 do ano de graduação",
+    "source": "https://www.floridastudentfinancialaidsg.org/pdf/fas-fms.pdf"
+  },
+  "universities": [
+    {
+      "university_id": "university-of-florida",
+      "name": "University of Florida",
+      "short_name": "UF",
+      "type": "public",
+      "state": "FL",
+      "city": "Gainesville",
+      "website_main": "https://www.ufl.edu",
+      "website_admissions": "https://admissions.ufl.edu",
+      "common_data_set_url": "https://ir.aa.ufl.edu/reports/cds-reports/",
+      "fl_sus_member": true,
+      "accepts_bright_futures": true,
+      "admission": {
+        "acceptance_rate_overall": 19.8,
+        "total_applicants": 91896,
+        "total_admitted": 18169,
+        "total_enrolled": 7500,
+        "gpa_admitted_25th": 4.5,
+        "gpa_admitted_75th": 4.7,
+        "gpa_scale": "weighted",
+        "sat_policy": "required",
+        "sat_composite_25th": 1380,
+        "sat_composite_75th": 1510,
+        "act_policy": "required",
+        "act_composite_25th": 31,
+        "act_composite_75th": 34,
+        "superscoring_sat": true,
+        "superscoring_act": true,
+        "accepts_clt": true
+      },
+      "deadlines": {
+        "early_action_deadline": "2025-11-01",
+        "early_action_notification": "Late January (approx. Jan 24)",
+        "regular_decision_deadline": null,
+        "commitment_deadline": "2026-05-01",
+        "notes": "UF tem apenas Early Action, não tem Regular Decision separado"
+      },
+      "costs": {
+        "tuition_in_state": 6380,
+        "tuition_out_of_state": 30900,
+        "total_cost_of_attendance_in_state": 24180,
+        "room_and_board": 12000,
+        "application_fee": 30
+      },
+      "requirements": {
+        "required_years_english": 4,
+        "required_years_math": 4,
+        "required_years_science": 3,
+        "required_years_social_studies": 3,
+        "required_years_foreign_language": 2
+      },
+      "honors_program": true,
+      "honors_program_name": "UF Honors Program",
+      "honors_gpa_25th": 4.7,
+      "honors_gpa_75th": 4.8,
+      "honors_sat_25th": 1470,
+      "honors_sat_75th": 1550,
+      "application": {
+        "platforms": ["common_app", "coalition"],
+        "letters_of_recommendation": "not_required",
+        "demonstrated_interest_tracked": false,
+        "essays": {
+          "required_count": 1,
+          "optional_count": 3,
+          "prompts": [
+            {
+              "id": "uf-main",
+              "type": "required",
+              "word_limit": 250,
+              "prompt": "Please provide more details on your most meaningful commitment outside of the classroom while in high school and explain why it was meaningful. This could be related to an extracurricular activity, work, volunteering, an academic activity, family responsibility, or any other non-classroom activity.",
+              "tips": [
+                "Choose your most meaningful activity, not the most prestigious",
+                "Focus on a specific moment that illustrates growth",
+                "Don't repeat what's already in your activities list",
+                "Show how you function as a team member and demonstrate leadership"
+              ],
+              "values_to_demonstrate": ["passion", "commitment", "work_ethic", "personal_growth"]
+            },
+            {
+              "id": "uf-obligations",
+              "type": "optional",
+              "word_limit": 250,
+              "prompt": "Do you have any employment or family obligations that limit your participation in extracurricular activities? If so, please describe.",
+              "when_to_use": "If you work to help family, care for siblings, or have responsibilities limiting extracurriculars"
+            },
+            {
+              "id": "uf-programs",
+              "type": "optional",
+              "word_limit": 250,
+              "prompt": "Have you participated in or been assisted in your college preparation and search by programs outside of the classroom, such as Educational Talent Search, Take Stock in Children, Upward Bound, Boys and Girls Club, etc.?",
+              "when_to_use": "If you participated in college prep programs"
+            },
+            {
+              "id": "uf-additional",
+              "type": "optional",
+              "word_limit": 250,
+              "prompt": "Is there any additional information or extenuating circumstances the Admissions Committee should know when reviewing your application?",
+              "when_to_use": "To explain academic gaps, special circumstances, or info not covered elsewhere"
+            }
+          ],
+          "honors_essay": {
+            "word_limit": 400,
+            "prompt": "In today's rapidly evolving world, artificial intelligence (AI) is reshaping how we learn, work, and interact with one another. Reflecting on this, how do you plan to navigate this evolving landscape during your college experience through your academic study, learning opportunities, and extracurricular activities? How do you hope the Honors Program will impact the way you learn and interact with others?"
+          },
+          "innovation_academy_essay": {
+            "word_limit_min": 150,
+            "word_limit_max": 300,
+            "prompt": "Discuss why you are interested in becoming a UF Innovation Academy student and how it will influence your professional career path."
+          }
+        },
+        "values": ["academic_rigor", "long_term_commitment", "authentic_leadership", "community_contribution", "intellectual_curiosity"]
+      },
+      "data_sources": [
+        "https://admissions.ufl.edu/freshman-student-profile",
+        "https://admissions.ufl.edu/apply/freshman/deadlines",
+        "https://www.sfa.ufl.edu/cost/undergraduate-costs/",
+        "https://blog.collegevine.com/how-to-write-the-university-of-florida-essays"
+      ]
+    },
+    {
+      "university_id": "florida-state-university",
+      "name": "Florida State University",
+      "short_name": "FSU",
+      "type": "public",
+      "state": "FL",
+      "city": "Tallahassee",
+      "website_main": "https://www.fsu.edu",
+      "website_admissions": "https://admissions.fsu.edu",
+      "fl_sus_member": true,
+      "accepts_bright_futures": true,
+      "admission": {
+        "acceptance_rate_overall": 25,
+        "acceptance_rate_early_action": 47,
+        "gpa_admitted_25th": 4.4,
+        "gpa_admitted_75th": 4.7,
+        "gpa_scale": "weighted",
+        "sat_policy": "required",
+        "sat_composite_25th": 1370,
+        "sat_composite_75th": 1470,
+        "act_policy": "required",
+        "act_composite_25th": 31,
+        "act_composite_75th": 34,
+        "superscoring_sat": true,
+        "superscoring_act": true,
+        "accepts_clt": true
+      },
+      "deadlines": {
+        "early_action_deadline": "2025-10-15",
+        "early_action_notification": "2025-12-11",
+        "regular_decision_deadline": "2025-12-01",
+        "regular_decision_notification": "2026-02-12",
+        "rolling_deadline": "2026-03-01",
+        "commitment_deadline": "2026-05-01",
+        "notes": "Early Action apenas para residentes da Flórida"
+      },
+      "costs": {
+        "tuition_in_state": 5654,
+        "tuition_out_of_state": 20113,
+        "total_cost_of_attendance_in_state": 25766,
+        "room_and_board": 12500,
+        "application_fee": 30
+      },
+      "requirements": {
+        "required_years_english": 4,
+        "required_years_math": 4,
+        "required_years_science": 3,
+        "required_years_social_studies": 3,
+        "required_years_foreign_language": 2
+      },
+      "application": {
+        "platforms": ["common_app", "coalition", "fsu_direct"],
+        "letters_of_recommendation": "not_required",
+        "demonstrated_interest_tracked": false,
+        "essays": {
+          "required_count": 0,
+          "optional_count": 1,
+          "notes": "FSU does not have school-specific supplemental essays. Uses Common App Personal Statement.",
+          "prompts": [
+            {
+              "id": "fsu-personal-statement",
+              "type": "optional_but_recommended",
+              "word_limit": 600,
+              "prompt": "Common App Personal Statement or FSU/Coalition App prompts",
+              "tips": [
+                "Although optional, submitting strengthens your application",
+                "For FL residents: apply EA (Oct 15) for 47% acceptance rate vs 25% overall"
+              ]
+            }
+          ],
+          "special_programs": [
+            {
+              "name": "University Honors Program",
+              "deadline": "December 1, 2025",
+              "requires_additional_essay": true
+            },
+            {
+              "name": "CARE Summer Bridge Program",
+              "requires_separate_application": true
+            },
+            {
+              "name": "Performance-based majors (Dance, Film, Music, Studio Art, Theatre)",
+              "notes": "Contact departments directly for requirements"
+            }
+          ]
+        },
+        "values": ["core_gpa", "curriculum_rigor", "extracurricular_involvement", "character", "integrity"]
+      },
+      "data_sources": [
+        "https://admissions.fsu.edu/first-year/wwlf",
+        "https://tuition.fsu.edu/cost-estimates-fall-2025-spring-2026"
+      ]
+    },
+    {
+      "university_id": "university-of-central-florida",
+      "name": "University of Central Florida",
+      "short_name": "UCF",
+      "type": "public",
+      "state": "FL",
+      "city": "Orlando",
+      "website_main": "https://www.ucf.edu",
+      "website_admissions": "https://www.ucf.edu/admissions",
+      "fl_sus_member": true,
+      "accepts_bright_futures": true,
+      "admission": {
+        "acceptance_rate_overall": 42,
+        "gpa_admitted_25th": 4.1,
+        "gpa_admitted_75th": 4.5,
+        "gpa_scale": "weighted",
+        "sat_policy": "required",
+        "sat_composite_25th": 1310,
+        "sat_composite_75th": 1430,
+        "act_policy": "required",
+        "act_composite_25th": 28,
+        "act_composite_75th": 32,
+        "superscoring_sat": true,
+        "superscoring_act": true,
+        "accepts_clt": true
+      },
+      "deadlines": {
+        "early_action_deadline": "2025-10-15",
+        "early_action_materials_deadline": "2025-11-15",
+        "early_action_notification": "2025-12-05",
+        "regular_decision_deadline": "2026-05-01",
+        "commitment_deadline": "2026-05-01"
+      },
+      "costs": {
+        "tuition_in_state": 5954,
+        "tuition_out_of_state": 22482,
+        "total_cost_of_attendance_in_state": 25796,
+        "room_and_board": 12000,
+        "application_fee": 30
+      },
+      "requirements": {
+        "required_years_english": 4,
+        "required_years_math": 4,
+        "required_years_science": 3,
+        "required_years_social_studies": 3,
+        "required_years_foreign_language": 2
+      },
+      "application": {
+        "platforms": ["common_app", "ucf_direct"],
+        "letters_of_recommendation": "not_required",
+        "demonstrated_interest_tracked": false,
+        "essays": {
+          "required_count": 0,
+          "optional_count": 3,
+          "notes": "All essays are optional but strongly recommended",
+          "prompts": [
+            {
+              "id": "ucf-why",
+              "type": "optional_but_recommended",
+              "word_limit": 250,
+              "prompt": "Why did you choose to apply to UCF?",
+              "tips": [
+                "Research specific programs, departments, clubs",
+                "AVOID mentioning weather, location, or proximity to theme parks",
+                "Include specific mentions of professors, research, or unique opportunities"
+              ]
+            },
+            {
+              "id": "ucf-contribution",
+              "type": "optional_but_recommended",
+              "word_limit": 250,
+              "prompt": "What qualities or unique characteristics do you possess that will allow you to contribute to the UCF community?",
+              "tips": [
+                "Connect personal experiences to campus impact",
+                "Mention specific clubs or organizations you plan to join",
+                "Be authentic about your identity and values"
+              ]
+            },
+            {
+              "id": "ucf-extracurricular",
+              "type": "optional_but_recommended",
+              "word_limit": 250,
+              "prompt": "Please briefly elaborate on one of your extracurricular activities or work experiences.",
+              "tips": [
+                "Choose something that reveals something NEW about you",
+                "Don't repeat what's in Common App activities section",
+                "Focus on personal growth and lessons learned"
+              ]
+            }
+          ]
+        },
+        "values": ["strong_gpa", "curiosity", "diverse_experiences", "community_contribution"]
+      },
+      "data_sources": [
+        "https://www.ucf.edu/admissions/undergraduate/freshman/",
+        "https://www.ucf.edu/financial-aid/cost/",
+        "https://blog.collegevine.com/how-to-write-the-ucf-essays"
+      ]
+    },
+    {
+      "university_id": "university-of-south-florida",
+      "name": "University of South Florida",
+      "short_name": "USF",
+      "type": "public",
+      "state": "FL",
+      "city": "Tampa",
+      "website_main": "https://www.usf.edu",
+      "website_admissions": "https://usf.edu/admissions",
+      "fl_sus_member": true,
+      "accepts_bright_futures": true,
+      "admission": {
+        "acceptance_rate_overall": 44,
+        "gpa_admitted_25th": 4.03,
+        "gpa_admitted_75th": 4.55,
+        "gpa_scale": "weighted",
+        "sat_policy": "required",
+        "sat_composite_25th": 1260,
+        "sat_composite_75th": 1410,
+        "act_policy": "required",
+        "act_composite_25th": 27,
+        "act_composite_75th": 31,
+        "superscoring_sat": true,
+        "superscoring_act": true,
+        "accepts_clt": true,
+        "clt_composite_25th": 86,
+        "clt_composite_75th": 97
+      },
+      "deadlines": {
+        "regular_decision_deadline": "2026-03-01",
+        "commitment_deadline": "2026-05-01"
+      },
+      "costs": {
+        "tuition_in_state": 6410,
+        "tuition_out_of_state": 17324,
+        "total_cost_of_attendance_in_state": 27134,
+        "room_and_board": 13000,
+        "application_fee": 30
+      },
+      "requirements": {
+        "required_years_english": 4,
+        "required_years_math": 4,
+        "required_years_science": 3,
+        "required_years_social_studies": 3,
+        "required_years_foreign_language": 2
+      },
+      "notes": "USF recalcula GPA: +1.0 ponto para AP/IB/Dual Enrollment, +0.5 para Honors",
+      "application": {
+        "platforms": ["common_app", "usf_direct"],
+        "letters_of_recommendation": "not_required_not_recommended",
+        "demonstrated_interest_tracked": false,
+        "essays": {
+          "required_count": 0,
+          "optional_count": 0,
+          "notes": "USF does NOT require essays for general admission. Admission based on GPA and test scores."
+        },
+        "special_programs": [
+          {
+            "name": "Judy Genshaft Honors College",
+            "may_require_essay": true,
+            "notes": "Check directly with program for requirements"
+          }
+        ],
+        "scholarship_deadlines": {
+          "materials_deadline": "January 15",
+          "scholarship_application": "December 15"
+        },
+        "values": ["recalculated_gpa", "test_scores", "academic_rigor"]
+      },
+      "data_sources": [
+        "https://usf.edu/admissions/freshmen/admission-information/academic-requirements.aspx"
+      ]
+    },
+    {
+      "university_id": "florida-international-university",
+      "name": "Florida International University",
+      "short_name": "FIU",
+      "type": "public",
+      "state": "FL",
+      "city": "Miami",
+      "website_main": "https://www.fiu.edu",
+      "website_admissions": "https://admissions.fiu.edu",
+      "fl_sus_member": true,
+      "accepts_bright_futures": true,
+      "admission": {
+        "acceptance_rate_overall": 50,
+        "gpa_admitted_25th": 4.1,
+        "gpa_admitted_75th": 4.7,
+        "gpa_scale": "weighted",
+        "sat_policy": "required",
+        "sat_composite_25th": 1250,
+        "sat_composite_75th": 1380,
+        "act_policy": "required",
+        "act_composite_25th": 26,
+        "act_composite_75th": 31,
+        "superscoring_sat": null,
+        "superscoring_act": null,
+        "superscoring_notes": "Política de superscoring não confirmada oficialmente",
+        "accepts_clt": true
+      },
+      "deadlines": {
+        "regular_decision_deadline": "2026-03-04",
+        "regular_decision_notification": "2026-04-02",
+        "commitment_deadline": "2026-05-01",
+        "notes": "FIU tem múltiplas rounds de decisão antes do deadline final"
+      },
+      "costs": {
+        "tuition_in_state": 6566,
+        "tuition_out_of_state": 18956,
+        "total_cost_of_attendance_in_state": 28232,
+        "room_and_board": 12500,
+        "application_fee": 30
+      },
+      "requirements": {
+        "required_years_english": 4,
+        "required_years_math": 4,
+        "required_years_science": 3,
+        "required_years_science_lab": 2,
+        "required_years_social_studies": 3,
+        "required_years_foreign_language": 2,
+        "required_electives": 2
+      },
+      "notes": "FIU recalcula GPA incluindo AP, IB, dual enrollment, AICE e honors",
+      "application": {
+        "platforms": ["common_app"],
+        "letters_of_recommendation": "not_required",
+        "demonstrated_interest_tracked": false,
+        "essays": {
+          "required_count": 0,
+          "optional_count": 0,
+          "notes": "FIU does NOT require supplemental essays. Uses only Common App Personal Statement."
+        },
+        "values": ["weighted_gpa", "test_scores", "diversity", "miami_community_connection"]
+      },
+      "data_sources": [
+        "https://admissions.fiu.edu/admission-standards",
+        "https://admissions.fiu.edu/how-to-apply/freshman-applicant/",
+        "https://onestop.fiu.edu/finances/estimate-your-costs"
+      ]
+    },
+    {
+      "university_id": "florida-atlantic-university",
+      "name": "Florida Atlantic University",
+      "short_name": "FAU",
+      "type": "public",
+      "state": "FL",
+      "city": "Boca Raton",
+      "website_main": "https://www.fau.edu",
+      "website_admissions": "https://www.fau.edu/admissions",
+      "fl_sus_member": true,
+      "accepts_bright_futures": true,
+      "admission": {
+        "acceptance_rate_overall": 73,
+        "gpa_admitted_25th": 3.68,
+        "gpa_admitted_75th": 4.31,
+        "gpa_scale": "weighted",
+        "sat_policy": "required",
+        "sat_composite_25th": 1090,
+        "sat_composite_75th": 1280,
+        "act_policy": "required",
+        "act_composite_25th": 22,
+        "act_composite_75th": 27,
+        "accepts_clt": true
+      },
+      "deadlines": {
+        "admission_type": "rolling",
+        "priority_deadline": "2026-03-13",
+        "commitment_deadline": "2026-05-01",
+        "notes": "FAU usa admissão rolling; Mar 13 é deadline para Summer/Fall"
+      },
+      "costs": {
+        "tuition_in_state": 5976,
+        "tuition_out_of_state": 17324,
+        "total_cost_of_attendance_in_state": 31088,
+        "room_and_board": 14000,
+        "application_fee": 30
+      },
+      "notes": "A partir do ciclo 2025-26, ACT Science não é mais obrigatório para admissão",
+      "application": {
+        "platforms": ["common_app"],
+        "letters_of_recommendation": "not_required",
+        "demonstrated_interest_tracked": false,
+        "essays": {
+          "required_count": 0,
+          "optional_count": 0,
+          "notes": "FAU does NOT require essays for general admission. Some specific programs may have own requirements."
+        },
+        "values": ["gpa", "test_scores", "course_rigor"]
+      },
+      "data_sources": [
+        "https://www.fau.edu/admissions/freshman/how-to-apply/admissions-requirements/",
+        "https://www.fau.edu/admissions/freshman/how-to-apply/deadlines/",
+        "https://www.fau.edu/finaid/other/cost-of-attendance/20252026/"
+      ]
+    },
+    {
+      "university_id": "florida-am-university",
+      "name": "Florida A&M University",
+      "short_name": "FAMU",
+      "type": "public",
+      "state": "FL",
+      "city": "Tallahassee",
+      "website_main": "https://www.famu.edu",
+      "website_admissions": "https://admissions.famu.edu",
+      "fl_sus_member": true,
+      "accepts_bright_futures": true,
+      "admission": {
+        "acceptance_rate_overall": 21,
+        "gpa_admitted_25th": 3.69,
+        "gpa_admitted_75th": 4.24,
+        "gpa_scale": "weighted",
+        "sat_policy": "required",
+        "sat_composite_25th": 1080,
+        "sat_composite_75th": 1230,
+        "act_policy": "required",
+        "act_composite_25th": 22,
+        "act_composite_75th": 27,
+        "accepts_clt": true
+      },
+      "deadlines": {
+        "early_action_deadline": "2025-11-01",
+        "regular_decision_deadline": "2026-02-01",
+        "rolling_deadline": "2026-05-01",
+        "commitment_deadline": "2026-05-01"
+      },
+      "costs": {
+        "tuition_in_state": 5785,
+        "tuition_out_of_state": 17725,
+        "room_and_board": 11000,
+        "application_fee": 35
+      },
+      "notes": "HBCU - Historically Black Colleges and Universities",
+      "application": {
+        "platforms": ["famu_direct"],
+        "application_url": "https://apply.famu.edu",
+        "letters_of_recommendation": "considered",
+        "demonstrated_interest_tracked": false,
+        "essays": {
+          "required_count": 1,
+          "optional_count": 0,
+          "prompts": [
+            {
+              "id": "famu-personal-statement",
+              "type": "required",
+              "prompt": "Personal Statement",
+              "notes": "Align with FAMU core values"
+            }
+          ]
+        },
+        "values": [
+          "scholarship",
+          "excellence", 
+          "service",
+          "diversity",
+          "integrity",
+          "collaboration",
+          "leadership",
+          "courage"
+        ],
+        "special_programs": [
+          {
+            "name": "Living-Learning Community (LLC)",
+            "notes": "Demonstrate interest in collaborative learning communities"
+          }
+        ],
+        "context": "FAMU is an HBCU with rich history and strong sense of community. Demonstrating understanding and appreciation of this tradition is valuable."
+      },
+      "data_sources": [
+        "https://admissions.famu.edu/student-types/freshman.php",
+        "https://www.collegeessayguy.com/blog/applying-to-florida-am-university-famu"
+      ]
+    },
+    {
+      "university_id": "university-of-north-florida",
+      "name": "University of North Florida",
+      "short_name": "UNF",
+      "type": "public",
+      "state": "FL",
+      "city": "Jacksonville",
+      "website_main": "https://www.unf.edu",
+      "website_admissions": "https://www.unf.edu/admissions",
+      "fl_sus_member": true,
+      "accepts_bright_futures": true,
+      "admission": {
+        "acceptance_rate_overall": 53,
+        "gpa_admitted_25th": 4.0,
+        "gpa_admitted_75th": 4.53,
+        "gpa_scale": "recalculated",
+        "sat_policy": "required",
+        "sat_composite_25th": 1100,
+        "sat_composite_75th": 1300,
+        "act_policy": "required",
+        "act_composite_25th": 22,
+        "act_composite_75th": 28,
+        "accepts_clt": true,
+        "superscoring_sat": true,
+        "superscoring_act": true
+      },
+      "deadlines": {
+        "regular_decision_deadline": "2026-05-01",
+        "test_scores_deadline": "2026-07-26",
+        "commitment_deadline": "2026-05-01"
+      },
+      "costs": {
+        "tuition_in_state": 6390,
+        "tuition_out_of_state": 20790,
+        "room_and_board": 12000,
+        "application_fee": 30
+      },
+      "notes": "UNF não considera class rank ou cartas de recomendação na admissão",
+      "application": {
+        "platforms": ["common_app", "unf_direct"],
+        "letters_of_recommendation": "not_considered",
+        "demonstrated_interest_tracked": false,
+        "essays": {
+          "required_count": 0,
+          "optional_count": 0,
+          "notes": "UNF does NOT require essays."
+        },
+        "required_materials": ["STARS (Self-Reported Transcript)", "test_scores", "high_school_transcript"],
+        "values": ["gpa", "test_scores"]
+      },
+      "data_sources": [
+        "https://www.unf.edu/admissions/freshman.html",
+        "https://www.unf.edu/financialaid/costs.html"
+      ]
+    },
+    {
+      "university_id": "university-of-west-florida",
+      "name": "University of West Florida",
+      "short_name": "UWF",
+      "type": "public",
+      "state": "FL",
+      "city": "Pensacola",
+      "website_main": "https://uwf.edu",
+      "website_admissions": "https://uwf.edu/admissions",
+      "fl_sus_member": true,
+      "accepts_bright_futures": true,
+      "admission": {
+        "acceptance_rate_overall": 57,
+        "gpa_required_min": 3.0,
+        "gpa_admitted_25th": 3.68,
+        "gpa_admitted_75th": 4.23,
+        "gpa_scale": "weighted",
+        "sat_policy": "required",
+        "sat_required_min_reading": 490,
+        "sat_required_min_math": 480,
+        "sat_composite_25th": 1040,
+        "sat_composite_75th": 1240,
+        "act_policy": "required",
+        "act_required_min_reading": 19,
+        "act_required_min_math": 19,
+        "act_required_min_english": 17,
+        "act_composite_25th": 20,
+        "act_composite_75th": 27,
+        "accepts_clt": true
+      },
+      "deadlines": {
+        "regular_decision_deadline": "2026-04-01",
+        "commitment_deadline": "2026-05-01"
+      },
+      "costs": {
+        "tuition_in_state": 6360,
+        "tuition_out_of_state": 19260,
+        "room_and_board": 11500,
+        "application_fee": 30
+      },
+      "application": {
+        "platforms": ["uwf_direct"],
+        "letters_of_recommendation": "not_required",
+        "demonstrated_interest_tracked": false,
+        "essays": {
+          "required_count": 0,
+          "optional_count": 0,
+          "notes": "UWF does NOT require essays. Holistic review without formal essay requirement."
+        },
+        "values": ["gpa", "test_scores"]
+      },
+      "data_sources": [
+        "https://uwf.edu/admissions/undergraduate/apply/application-resources/freshman-admission-requirements/",
+        "https://uwf.edu/admissions/undergraduate/apply/dates-and-deadlines/",
+        "https://uwf.edu/finance-and-administration/departments/controllers-office/student-accounts-and-cashier/tuition-and-fees"
+      ]
+    },
+    {
+      "university_id": "florida-gulf-coast-university",
+      "name": "Florida Gulf Coast University",
+      "short_name": "FGCU",
+      "type": "public",
+      "state": "FL",
+      "city": "Fort Myers",
+      "website_main": "https://www.fgcu.edu",
+      "website_admissions": "https://www.fgcu.edu/admissions",
+      "fl_sus_member": true,
+      "accepts_bright_futures": true,
+      "admission": {
+        "acceptance_rate_overall": 77,
+        "gpa_scale": "weighted",
+        "gpa_notes": "GPA reportado por faixas percentuais, não como range",
+        "sat_policy": "required",
+        "sat_composite_25th": 1070,
+        "sat_composite_75th": 1200,
+        "act_policy": "required",
+        "act_composite_25th": 21,
+        "act_composite_75th": 25,
+        "accepts_clt": true
+      },
+      "deadlines": {
+        "early_action_deadline": "2025-11-01",
+        "early_action_notification": "December",
+        "regular_decision_deadline": "2026-03-01",
+        "commitment_deadline": "2026-05-01"
+      },
+      "costs": {
+        "tuition_in_state": 6118,
+        "tuition_out_of_state": 25172,
+        "room_and_board": 11000,
+        "application_fee": 30
+      },
+      "application": {
+        "platforms": ["common_app", "fgcu_direct"],
+        "letters_of_recommendation": "not_required",
+        "demonstrated_interest_tracked": false,
+        "essays": {
+          "required_count": 0,
+          "optional_count": 1,
+          "notes": "Essays are OPTIONAL for FGCU. Some specific programs may have own requirements."
+        },
+        "values": ["gpa", "test_scores"]
+      },
+      "data_sources": [
+        "https://bigfuture.collegeboard.org/colleges/florida-gulf-coast-university/admissions",
+        "https://www.fgcu.edu/admissionsandaid/undergraduateadmissions/applicationdeadlines"
+      ]
+    },
+    {
+      "university_id": "florida-polytechnic-university",
+      "name": "Florida Polytechnic University",
+      "short_name": "Florida Poly",
+      "type": "public",
+      "state": "FL",
+      "city": "Lakeland",
+      "website_main": "https://floridapoly.edu",
+      "website_admissions": "https://floridapoly.edu/admissions-and-aid",
+      "fl_sus_member": true,
+      "accepts_bright_futures": true,
+      "admission": {
+        "acceptance_rate_overall": 41,
+        "gpa_scale": "weighted",
+        "sat_policy": "required",
+        "sat_composite_25th": 1230,
+        "sat_composite_75th": 1380,
+        "act_policy": "required",
+        "act_composite_25th": 26,
+        "act_composite_75th": 31,
+        "accepts_clt": true,
+        "superscoring_sat": true,
+        "superscoring_act": true
+      },
+      "deadlines": {
+        "priority_deadline": "2025-11-01",
+        "rolling_admission": true,
+        "commitment_deadline": "2026-05-01",
+        "notes": "Taxa de aplicação dispensada se aplicar até 1 de novembro"
+      },
+      "costs": {
+        "tuition_in_state": 4940,
+        "tuition_out_of_state": 21005,
+        "total_cost_of_attendance_in_state": 24983,
+        "room_and_board": 10500,
+        "application_fee": 30,
+        "application_fee_waived_if_early": true
+      },
+      "requirements": {
+        "required_years_english": 4,
+        "required_years_math": 4,
+        "required_years_science": 3,
+        "required_years_science_lab": 2,
+        "required_years_social_studies": 3,
+        "required_years_foreign_language": 2,
+        "required_electives": 2
+      },
+      "notes": "Foco exclusivo em STEM. Todos os majors são em engenharia, ciência da computação ou áreas relacionadas.",
+      "application": {
+        "platforms": ["common_app"],
+        "letters_of_recommendation": "not_required",
+        "demonstrated_interest_tracked": false,
+        "essays": {
+          "required_count": 0,
+          "optional_count": 0,
+          "notes": "Florida Poly does NOT require essays. They value extracurricular activities and how those experiences contributed to intellectual and personal growth."
+        },
+        "values": ["stem_interest", "extracurricular_growth", "academic_metrics"],
+        "focus": "100% STEM university. Demonstrate genuine interest in engineering, computer science, or technical fields."
+      },
+      "data_sources": [
+        "https://floridapoly.edu/admissions-and-aid/first-time-students/admissions-requirements-deadlines.php",
+        "https://floridapoly.edu/admissions-and-aid/tuition-and-financial-aid/cost-summary.php"
+      ]
+    },
+    {
+      "university_id": "new-college-of-florida",
+      "name": "New College of Florida",
+      "short_name": "NCF",
+      "type": "public",
+      "state": "FL",
+      "city": "Sarasota",
+      "website_main": "https://www.ncf.edu",
+      "website_admissions": "https://www.ncf.edu/admissions",
+      "fl_sus_member": true,
+      "accepts_bright_futures": true,
+      "admission": {
+        "acceptance_rate_overall": 74,
+        "gpa_admitted_25th": 3.7,
+        "gpa_admitted_50th": 4.04,
+        "gpa_admitted_75th": 4.4,
+        "gpa_scale": "weighted",
+        "sat_policy": "required",
+        "sat_composite_25th": 1030,
+        "sat_composite_75th": 1250,
+        "act_policy": "required",
+        "act_composite_25th": 20,
+        "act_composite_75th": 27,
+        "accepts_clt": true
+      },
+      "deadlines": {
+        "regular_decision_deadline": "2026-06-01",
+        "transfer_deadline": "2026-07-01",
+        "commitment_deadline": "2026-05-01",
+        "notes": "Jun 1 para first-time domestic; Jul 1 é para transfer domestic"
+      },
+      "costs": {
+        "tuition_in_state": 6916,
+        "tuition_out_of_state": 29944,
+        "room_and_board": 11500,
+        "application_fee": 0
+      },
+      "requirements": {
+        "required_years_english": 4,
+        "required_years_math": 4,
+        "required_years_science": 3,
+        "required_years_social_studies": 3,
+        "required_years_foreign_language": 2,
+        "required_electives": 2
+      },
+      "notes": "Honors college público. Currículo baseado em contratos e narrativas ao invés de notas tradicionais. Cartas de recomendação são opcionais.",
+      "application": {
+        "platforms": ["common_app", "ncf_direct"],
+        "application_url": "https://apply.ncf.edu/apply/",
+        "letters_of_recommendation": "optional",
+        "demonstrated_interest_tracked": false,
+        "essays": {
+          "required_count": 1,
+          "optional_count": 0,
+          "prompts": [
+            {
+              "id": "ncf-personal-statement",
+              "type": "required",
+              "prompt": "Personal Statement (Common App prompts if applying via Common App)",
+              "notes": "Writing ability is an evaluation criterion"
+            }
+          ]
+        },
+        "values": [
+          "writing_ability",
+          "coursework_difficulty",
+          "grades",
+          "test_scores",
+          "activities",
+          "leadership",
+          "character"
+        ],
+        "context": "New College is a public honors college with self-directed curriculum. Students create 'contracts' and receive narratives instead of traditional grades. Demonstrate deep intellectual curiosity, self-direction, and interest in unconventional learning."
+      },
+      "data_sources": [
+        "https://www.ncf.edu/admissions/review-factors/",
+        "https://apply.ncf.edu/apply/",
+        "https://www.usnews.com/best-colleges/new-college-of-florida-153704/applying"
+      ]
+    },
+    {
+      "university_id": "university-of-miami",
+      "name": "University of Miami",
+      "short_name": "UM",
+      "type": "private_nonprofit",
+      "state": "FL",
+      "city": "Coral Gables",
+      "website_main": "https://www.miami.edu",
+      "website_admissions": "https://admissions.miami.edu",
+      "fl_sus_member": false,
+      "accepts_bright_futures": true,
+      "bright_futures_coverage": "partial",
+      "admission": {
+        "acceptance_rate_overall": 19,
+        "gpa_admitted_25th": 3.8,
+        "gpa_admitted_75th": 4.0,
+        "gpa_scale": "unweighted",
+        "sat_policy": "required",
+        "sat_composite_25th": 1350,
+        "sat_composite_75th": 1510,
+        "act_policy": "required",
+        "act_composite_25th": 31,
+        "act_composite_75th": 34,
+        "test_optional_exceptions": [
+          "Frost School of Music (performance programs)",
+          "BFA programs",
+          "School of Architecture",
+          "International high school graduates",
+          "Spring term applicants"
+        ]
+      },
+      "deadlines": {
+        "early_decision_1_deadline": "2025-11-01",
+        "early_decision_1_notification": "2025-12-20",
+        "early_decision_2_deadline": "2026-01-05",
+        "early_decision_2_notification": "2026-02-15",
+        "early_action_deadline": "2025-11-01",
+        "early_action_notification": "2026-02-01",
+        "regular_decision_deadline": "2026-01-05",
+        "regular_decision_notification": "2026-04-01",
+        "commitment_deadline": "2026-05-01"
+      },
+      "costs": {
+        "tuition": 63456,
+        "tuition_per_semester": 31728,
+        "room_and_board": "Varies by housing type and meal plan",
+        "room_and_board_notes": "Custo varia significativamente por tipo de housing e meal plan selecionado",
+        "application_fee": 70,
+        "notes": "Universidade privada - não há diferença in-state/out-of-state"
+      },
+      "css_profile_required": true,
+      "demonstrated_interest_tracked": true,
+      "application": {
+        "platforms": ["common_app"],
+        "letters_of_recommendation": {
+          "required": true,
+          "counselor": 1,
+          "teacher": 1
+        },
+        "demonstrated_interest_tracked": true,
+        "essays": {
+          "required_count": 1,
+          "optional_count": 0,
+          "prompts": [
+            {
+              "id": "um-community",
+              "type": "required",
+              "word_limit": 250,
+              "prompt": "Reflect on a community that has influenced you—be it your school, neighborhood, club, team, ethnic group, or any other group that has played a role in shaping who you are. What significance did that community hold for you, and in what ways did you contribute to it? How will you bring those experiences, values, and insights to enrich our campus community at the University of Miami?",
+              "structure": {
+                "part_1": "Describe a specific community and how it influenced you (~125 words)",
+                "part_2": "Explain how you'll contribute to UMiami community (~125 words)"
+              },
+              "valid_community_types": [
+                "religious_groups",
+                "ethnic_cultural_communities",
+                "sports_teams",
+                "school_clubs",
+                "volunteer_organizations",
+                "online_communities",
+                "hobby_groups",
+                "neighborhood",
+                "extended_family"
+              ],
+              "tips": [
+                "Show, don't tell: use specific examples of contributions",
+                "Research UMiami: mention specific clubs, programs, opportunities",
+                "Link past to future: clear connection between your experience and future contribution",
+                "Choose a community central to your life where you played a significant role"
+              ],
+              "the_3_Es": {
+                "effectiveness": "Identify your natural communication style and translate authentically to essay",
+                "efficiency": "Be specific and concise—admissions officers have limited time",
+                "enough": "Your unique story is enough; write as yourself"
+              },
+              "common_mistakes": [
+                "Choosing superficial community with no real impact",
+                "Not mentioning anything specific about UMiami",
+                "Generic essay that could apply to any university",
+                "Exceeding 250 word limit"
+              ]
+            }
+          ]
+        },
+        "values": [
+          "diversity",
+          "community_contribution",
+          "unique_perspectives",
+          "demonstrated_interest"
+        ],
+        "notes": "UM is in Miami, a multicultural city. They seek students from varied backgrounds. UM tracks demonstrated interest—visit, participate in webinars, engage with admissions."
+      },
+      "data_sources": [
+        "https://admissions.miami.edu/undergraduate/application-process/admission-requirements/freshman/index.html",
+        "https://osas.miami.edu/tuition-and-fees/tuition-and-fees-information/tuition-and-fee-rates/ay-2025-2026-tuition-and-fees-schedule-final.pdf",
+        "https://finaid.miami.edu/cost/index.html",
+        "https://blog.collegevine.com/how-to-write-the-university-of-miami-essays/",
+        "https://news.miami.edu/admissions/stories/2023/09/essay-writing-tips-from-charles-cammack.html"
+      ]
+    }
+  ],
+  "system_notes": {
+    "clt_acceptance": "Todas as universidades do FL SUS aceitam CLT (Classic Learning Test) como alternativa ao SAT/ACT conforme Florida Board of Governors Regulation 6.002",
+    "clt_source": "https://www.flbog.edu/wp-content/uploads/6_002FINAL_FTIC_03252020.pdf",
+    "superscoring": "Política de superscoring varia por universidade. Confirmado para: UF, FSU, UCF, USF, UNF, Florida Poly. Não confirmado oficialmente para: FIU."
+  }
+}
