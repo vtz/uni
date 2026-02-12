@@ -1,0 +1,56 @@
+{
+  "app": {
+    "name": "UniConsult AI",
+    "tagline": "Your AI University Admissions Consultant"
+  },
+  "nav": {
+    "signIn": "Sign In",
+    "signUp": "Get Started",
+    "dashboard": "Dashboard",
+    "universities": "Universities",
+    "essays": "Essays",
+    "timeline": "Timeline",
+    "chat": "AI Chat",
+    "profile": "Profile",
+    "settings": "Settings"
+  },
+  "hero": {
+    "badge": "Now serving Florida universities",
+    "title": "Your AI University",
+    "titleHighlight": "Admissions Consultant",
+    "description": "Expert-level college admissions guidance powered by AI. Get personalized strategies, essay help, and timeline management — at a fraction of the cost of traditional consulting.",
+    "ctaPrimary": "Start Free Consultation",
+    "ctaSecondary": "Learn More"
+  },
+  "features": {
+    "title": "Everything a consultant offers, powered by AI",
+    "subtitle": "From profile evaluation to essay review, we cover the full admissions journey.",
+    "ai": {
+      "title": "AI-Powered Guidance",
+      "description": "Get personalized recommendations based on your profile, academic history, and goals."
+    },
+    "trilingual": {
+      "title": "Trilingual Support",
+      "description": "Full support in Portuguese (BR), English, and Spanish for families worldwide."
+    },
+    "family": {
+      "title": "Family-Centered",
+      "description": "Comprehensive intake forms to understand your family context and financial situation."
+    },
+    "essays": {
+      "title": "Essay Assistance",
+      "description": "Strategic essay guidance aligned with each university's values and admission criteria."
+    }
+  },
+  "cta": {
+    "title": "Ready to start your journey?",
+    "description": "Join families who are already using AI-powered guidance for university admissions in Florida.",
+    "button": "Create Free Account"
+  },
+  "footer": {
+    "copyright": "© {year} UniConsult AI. All rights reserved.",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact"
+  }
+}

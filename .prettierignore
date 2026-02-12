@@ -1,0 +1,7 @@
+node_modules
+.next
+build
+out
+coverage
+*.pdf
+package-lock.json

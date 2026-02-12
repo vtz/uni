@@ -1,0 +1,56 @@
+{
+  "app": {
+    "name": "UniConsult AI",
+    "tagline": "Tu Asesor Universitario con Inteligencia Artificial"
+  },
+  "nav": {
+    "signIn": "Iniciar Sesión",
+    "signUp": "Comenzar",
+    "dashboard": "Panel",
+    "universities": "Universidades",
+    "essays": "Ensayos",
+    "timeline": "Cronograma",
+    "chat": "Chat IA",
+    "profile": "Perfil",
+    "settings": "Configuración"
+  },
+  "hero": {
+    "badge": "Sirviendo universidades de Florida",
+    "title": "Tu Asesor Universitario",
+    "titleHighlight": "con Inteligencia Artificial",
+    "description": "Orientación experta para admisión universitaria con IA. Obtén estrategias personalizadas, ayuda con ensayos y gestión de cronograma — a una fracción del costo de consultoría tradicional.",
+    "ctaPrimary": "Iniciar Consultoría Gratuita",
+    "ctaSecondary": "Saber Más"
+  },
+  "features": {
+    "title": "Todo lo que un asesor ofrece, potenciado por IA",
+    "subtitle": "Desde la evaluación de perfil hasta la revisión de ensayos, cubrimos todo el proceso de admisión.",
+    "ai": {
+      "title": "Orientación con IA",
+      "description": "Recibe recomendaciones personalizadas basadas en tu perfil, historial académico y objetivos."
+    },
+    "trilingual": {
+      "title": "Soporte Trilingüe",
+      "description": "Soporte completo en Portugués (BR), Inglés y Español para familias de todo el mundo."
+    },
+    "family": {
+      "title": "Enfoque Familiar",
+      "description": "Formularios completos para entender el contexto familiar y la situación financiera."
+    },
+    "essays": {
+      "title": "Asistencia en Ensayos",
+      "description": "Orientación estratégica para ensayos alineada con los valores y criterios de cada universidad."
+    }
+  },
+  "cta": {
+    "title": "¿Listo para comenzar tu camino?",
+    "description": "Únete a las familias que ya están usando orientación con IA para admisión en universidades de Florida.",
+    "button": "Crear Cuenta Gratuita"
+  },
+  "footer": {
+    "copyright": "© {year} UniConsult AI. Todos los derechos reservados.",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "contact": "Contacto"
+  }
+}
