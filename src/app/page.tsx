@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { currentUser } from '@clerk/nextjs/server';
+import { UserButton } from '@clerk/nextjs';
 import {
   GraduationCap,
   Brain,
@@ -36,7 +38,10 @@ const features = [
   },
 ] as const;
 
-export default function Home() {
+export default async function Home() {
+  const user = await currentUser();
+  const isSignedIn = !!user;
+
   return (
     <div className="flex min-h-screen flex-col">
       {/* Hero */}
@@ -63,20 +68,32 @@ export default function Home() {
               Glossary
             </Link>
           </div>
-          <div className="flex items-center gap-3">
-            <Link
-              href="/sign-in"
-              className="rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/sign-up"
-              className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              Get Started
-            </Link>
-          </div>
+          {isSignedIn ? (
+            <div className="flex items-center gap-3">
+              <Link
+                href="/dashboard"
+                className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Dashboard
+              </Link>
+              <UserButton afterSignOutUrl="/" />
+            </div>
+          ) : (
+            <div className="flex items-center gap-3">
+              <Link
+                href="/sign-in"
+                className="rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Sign In
+              </Link>
+              <Link
+                href="/sign-up"
+                className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Get Started
+              </Link>
+            </div>
+          )}
         </nav>
 
         <div className="relative mx-auto max-w-7xl px-6 pb-24 pt-16 sm:pt-24">
@@ -206,10 +223,10 @@ export default function Home() {
                 Florida.
               </p>
               <Link
-                href="/sign-up"
+                href={isSignedIn ? '/dashboard' : '/sign-up'}
                 className="mt-8 inline-flex items-center gap-2 rounded-lg bg-background px-6 py-3 font-semibold text-foreground shadow-sm transition-all hover:bg-background/90"
               >
-                Create Free Account
+                {isSignedIn ? 'Go to Dashboard' : 'Create Free Account'}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -234,8 +251,11 @@ export default function Home() {
               <Link href="/glossary" className="transition-colors hover:text-foreground">
                 Glossary
               </Link>
-              <Link href="/sign-in" className="transition-colors hover:text-foreground">
-                Sign In
+              <Link
+                href={isSignedIn ? '/dashboard' : '/sign-in'}
+                className="transition-colors hover:text-foreground"
+              >
+                {isSignedIn ? 'Dashboard' : 'Sign In'}
               </Link>
             </div>
           </div>
