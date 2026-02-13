@@ -11,6 +11,10 @@ export default async function DashboardPage() {
   const role = (user.publicMetadata as { role?: string })?.role ?? 'student';
   const onboarded = (user.publicMetadata as { onboarded?: boolean })?.onboarded ?? false;
 
+  if (role === 'admin') {
+    redirect('/dashboard/admin');
+  }
+
   if (!onboarded) {
     redirect('/onboarding');
   }

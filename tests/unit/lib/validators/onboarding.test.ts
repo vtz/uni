@@ -67,55 +67,105 @@ describe('step2Schema (Student)', () => {
 });
 
 describe('step3Schema (Academic)', () => {
-  it('should accept valid academic data', () => {
+  it('should accept valid academic data with courses and SAT', () => {
     const result = step3Schema.safeParse({
-      gpa_unweighted: 3.85,
-      gpa_weighted: 4.32,
+      courses: [
+        {
+          name: 'AP Calculus BC',
+          subject: 'math',
+          type: 'ap',
+          grade: 'A',
+          credits: 1.0,
+          year_taken: '11',
+        },
+      ],
       sat_total: 1420,
     });
     expect(result.success).toBe(true);
   });
 
-  it('should reject GPA above 4.0 unweighted', () => {
+  it('should reject invalid course grade', () => {
     const result = step3Schema.safeParse({
-      gpa_unweighted: 4.5,
+      courses: [
+        {
+          name: 'English 1',
+          subject: 'english',
+          type: 'regular',
+          grade: 'Z',
+          credits: 1.0,
+          year_taken: '9',
+        },
+      ],
     });
     expect(result.success).toBe(false);
   });
 
   it('should reject SAT above 1600', () => {
     const result = step3Schema.safeParse({
-      gpa_unweighted: 3.5,
       sat_total: 1700,
     });
     expect(result.success).toBe(false);
   });
 
-  it('should accept AP courses', () => {
+  it('should accept AP courses with proper schema', () => {
     const result = step3Schema.safeParse({
-      gpa_unweighted: 3.5,
-      ap_courses: [
-        { name: 'AP Calculus BC', score: 5 },
-        { name: 'AP Physics 1', score: 4 },
+      courses: [
+        {
+          name: 'AP Calculus BC',
+          subject: 'math',
+          type: 'ap',
+          grade: 'A',
+          credits: 1.0,
+          year_taken: '11',
+        },
+        {
+          name: 'AP Physics 1',
+          subject: 'science',
+          type: 'ap',
+          grade: 'B',
+          credits: 1.0,
+          year_taken: '11',
+        },
       ],
     });
     expect(result.success).toBe(true);
   });
 
-  it('should reject AP score above 5', () => {
+  it('should reject invalid course type', () => {
     const result = step3Schema.safeParse({
-      gpa_unweighted: 3.5,
-      ap_courses: [{ name: 'AP Test', score: 6 }],
+      courses: [
+        {
+          name: 'Test Course',
+          subject: 'math',
+          type: 'invalid_type',
+          grade: 'A',
+          credits: 1.0,
+          year_taken: '9',
+        },
+      ],
     });
     expect(result.success).toBe(false);
   });
 
-  it('should accept IB courses with level', () => {
+  it('should accept AICE and honors courses', () => {
     const result = step3Schema.safeParse({
-      gpa_unweighted: 3.5,
-      ib_courses: [
-        { name: 'IB Math', level: 'HL', score: 7 },
-        { name: 'IB English', level: 'SL', score: 5 },
+      courses: [
+        {
+          name: 'AICE General Paper',
+          subject: 'english',
+          type: 'aice',
+          grade: 'A',
+          credits: 1.0,
+          year_taken: '10',
+        },
+        {
+          name: 'Honors Biology',
+          subject: 'science',
+          type: 'honors',
+          grade: 'B',
+          credits: 1.0,
+          year_taken: '9',
+        },
       ],
     });
     expect(result.success).toBe(true);

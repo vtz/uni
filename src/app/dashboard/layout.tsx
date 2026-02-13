@@ -1,14 +1,30 @@
 import { UserButton } from '@clerk/nextjs';
-import { GraduationCap, LayoutDashboard, School, Sun } from 'lucide-react';
+import { currentUser } from '@clerk/nextjs/server';
+import { GraduationCap, LayoutDashboard, School, Sun, Users, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 
-const navItems = [
+interface NavItem {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+}
+
+const studentNavItems: NavItem[] = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/universities', label: 'Universities', icon: School },
   { href: '/dashboard/student/bright-futures', label: 'Bright Futures', icon: Sun },
 ];
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+const adminNavItems: NavItem[] = [
+  { href: '/dashboard/admin', label: 'All Students', icon: Users },
+  { href: '/universities', label: 'Universities', icon: School },
+];
+
+export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const user = await currentUser();
+  const role = (user?.publicMetadata as { role?: string })?.role ?? 'student';
+  const navItems = role === 'admin' ? adminNavItems : studentNavItems;
+
   return (
     <div className="min-h-screen bg-muted/30">
       <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -31,7 +47,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               ))}
             </nav>
           </div>
-          <UserButton afterSignOutUrl="/" />
+          <div className="flex items-center gap-3">
+            {role === 'admin' && (
+              <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+                Admin
+              </span>
+            )}
+            <UserButton afterSignOutUrl="/" />
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-7xl px-6 py-8">{children}</main>

@@ -14,7 +14,9 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "prepare": "husky"
+    "prepare": "husky",
+    "seed:students": "npx tsx supabase/seed/seed-students.ts",
+    "promote:admin": "npx tsx supabase/seed/promote-admin.ts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^3.0.26",

@@ -3,9 +3,8 @@
 -- Description: Core tables for users, families, students, universities, and applications
 
 -- Enable required extensions
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
-CREATE EXTENSION IF NOT EXISTS "vector";  -- pgvector for RAG embeddings
+-- CREATE EXTENSION IF NOT EXISTS "vector";  -- pgvector for RAG embeddings (enable when needed)
 
 -- ============================================================
 -- ENUMS
@@ -31,7 +30,7 @@ CREATE TYPE locale AS ENUM ('pt-BR', 'en', 'es');
 -- ============================================================
 
 CREATE TABLE profiles (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   clerk_user_id TEXT UNIQUE NOT NULL,
   email TEXT NOT NULL,
   full_name TEXT NOT NULL,
@@ -52,7 +51,7 @@ CREATE INDEX idx_profiles_clerk ON profiles(clerk_user_id);
 -- ============================================================
 
 CREATE TABLE families (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name TEXT NOT NULL,
   primary_contact_id UUID REFERENCES profiles(id) ON DELETE SET NULL,
   country_of_origin TEXT,
@@ -70,7 +69,7 @@ CREATE TABLE families (
 -- ============================================================
 
 CREATE TABLE family_members (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   family_id UUID NOT NULL REFERENCES families(id) ON DELETE CASCADE,
   profile_id UUID REFERENCES profiles(id) ON DELETE SET NULL,
   full_name TEXT NOT NULL,
@@ -90,7 +89,7 @@ CREATE INDEX idx_family_members_family ON family_members(family_id);
 -- ============================================================
 
 CREATE TABLE students (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   profile_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
   family_id UUID REFERENCES families(id) ON DELETE SET NULL,
   
@@ -159,7 +158,7 @@ CREATE INDEX idx_students_grad_year ON students(graduation_year);
 -- ============================================================
 
 CREATE TABLE universities (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name TEXT NOT NULL,
   slug TEXT UNIQUE NOT NULL,
   short_name TEXT,
@@ -219,7 +218,7 @@ CREATE INDEX idx_universities_state ON universities(state);
 -- ============================================================
 
 CREATE TABLE college_list (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   student_id UUID NOT NULL REFERENCES students(id) ON DELETE CASCADE,
   university_id UUID NOT NULL REFERENCES universities(id) ON DELETE CASCADE,
   category TEXT NOT NULL DEFAULT 'target',  -- 'safety', 'target', 'reach'
@@ -242,7 +241,7 @@ CREATE INDEX idx_college_list_student ON college_list(student_id);
 -- ============================================================
 
 CREATE TABLE essays (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   student_id UUID NOT NULL REFERENCES students(id) ON DELETE CASCADE,
   college_list_id UUID REFERENCES college_list(id) ON DELETE SET NULL,
   university_id UUID REFERENCES universities(id) ON DELETE SET NULL,
@@ -274,7 +273,7 @@ CREATE INDEX idx_essays_college ON essays(college_list_id);
 -- ============================================================
 
 CREATE TABLE tasks (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   student_id UUID NOT NULL REFERENCES students(id) ON DELETE CASCADE,
   university_id UUID REFERENCES universities(id) ON DELETE SET NULL,
   
@@ -304,7 +303,7 @@ CREATE INDEX idx_tasks_status ON tasks(status);
 -- ============================================================
 
 CREATE TABLE conversations (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   student_id UUID NOT NULL REFERENCES students(id) ON DELETE CASCADE,
   title TEXT,
   agent_type TEXT NOT NULL DEFAULT 'general',  -- 'general', 'essay', 'strategy', 'financial', 'timeline'
@@ -317,7 +316,7 @@ CREATE TABLE conversations (
 CREATE INDEX idx_conversations_student ON conversations(student_id);
 
 CREATE TABLE messages (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   conversation_id UUID NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
   role TEXT NOT NULL CHECK (role IN ('user', 'assistant', 'system', 'tool')),
   content TEXT NOT NULL,
@@ -335,27 +334,26 @@ CREATE INDEX idx_messages_conversation ON messages(conversation_id);
 CREATE INDEX idx_messages_created ON messages(created_at);
 
 -- ============================================================
--- DOCUMENT EMBEDDINGS (for RAG)
+-- DOCUMENT EMBEDDINGS (for RAG) -- deferred until pgvector is enabled
 -- ============================================================
 
-CREATE TABLE document_embeddings (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-  source_type TEXT NOT NULL,  -- 'university_guide', 'glossary', 'essay_example', 'faq'
-  source_id TEXT,             -- Reference to the original document/section
-  content TEXT NOT NULL,
-  metadata JSONB DEFAULT '{}'::jsonb,
-  embedding vector(1536),     -- OpenAI ada-002 dimension
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX idx_embeddings_source ON document_embeddings(source_type);
+-- CREATE TABLE document_embeddings (
+--   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+--   source_type TEXT NOT NULL,
+--   source_id TEXT,
+--   content TEXT NOT NULL,
+--   metadata JSONB DEFAULT '{}'::jsonb,
+--   embedding vector(1536),
+--   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+-- );
+-- CREATE INDEX idx_embeddings_source ON document_embeddings(source_type);
 
 -- ============================================================
 -- NOTIFICATIONS
 -- ============================================================
 
 CREATE TABLE notifications (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   profile_id UUID NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
   title TEXT NOT NULL,
   body TEXT,
@@ -374,7 +372,7 @@ CREATE INDEX idx_notifications_unread ON notifications(profile_id, is_read) WHER
 -- ============================================================
 
 CREATE TABLE financial_aid (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   student_id UUID NOT NULL REFERENCES students(id) ON DELETE CASCADE,
   university_id UUID REFERENCES universities(id) ON DELETE SET NULL,
   aid_type financial_aid_type NOT NULL,
@@ -488,8 +486,8 @@ CREATE POLICY "Users see own notifications"
     SELECT id FROM profiles WHERE clerk_user_id = auth.uid()::text
   ));
 
--- Document embeddings are readable by authenticated users
-ALTER TABLE document_embeddings ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Embeddings are readable by authenticated users"
-  ON document_embeddings FOR SELECT
-  USING (auth.role() = 'authenticated');
+-- Document embeddings RLS -- deferred until table is created
+-- ALTER TABLE document_embeddings ENABLE ROW LEVEL SECURITY;
+-- CREATE POLICY "Embeddings are readable by authenticated users"
+--   ON document_embeddings FOR SELECT
+--   USING (auth.role() = 'authenticated');
