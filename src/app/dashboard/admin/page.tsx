@@ -78,7 +78,20 @@ export default async function AdminDashboardPage() {
   const role = (user.publicMetadata as { role?: string })?.role;
   if (role !== 'admin') redirect('/dashboard');
 
-  const supabase = createAdminSupabaseClient();
+  let supabase;
+  try {
+    supabase = createAdminSupabaseClient();
+  } catch {
+    return (
+      <div className="space-y-8">
+        <h1 className="text-3xl font-bold">Admin Dashboard</h1>
+        <div className="flex items-center gap-2 rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-700 dark:border-red-800 dark:bg-red-950/30 dark:text-red-400">
+          <AlertTriangle className="h-4 w-4 shrink-0" />
+          <p>Missing SUPABASE_SERVICE_ROLE_KEY environment variable. Add it to .env.local</p>
+        </div>
+      </div>
+    );
+  }
 
   const { data: students, error } = await supabase
     .from('students')
