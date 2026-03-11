@@ -230,13 +230,30 @@ export default async function AdminStudentDetailPage({
     .order('category', { ascending: true });
 
   const profile = student.profiles as Record<string, unknown> | null;
-  const family = student.families as
-    | (Record<string, unknown> & { family_members: FamilyMember[] })
-    | null;
-  const extracurriculars = (student.extracurriculars ?? []) as Extracurricular[];
-  const honorsAwards = (student.honors_awards ?? []) as HonorAward[];
-  const essayList = (essays ?? []) as Essay[];
-  const collegeItems = (collegeList ?? []) as CollegeListItem[];
+  const rawFamily = student.families as Record<string, unknown> | null;
+  const familyMembers: FamilyMember[] = Array.isArray(rawFamily?.family_members)
+    ? (rawFamily.family_members as FamilyMember[])
+    : [];
+  const family = rawFamily
+    ? (Object.assign({}, rawFamily, { family_members: familyMembers }) as Record<
+        string,
+        unknown
+      > & { family_members: FamilyMember[] })
+    : null;
+
+  const extracurriculars: Extracurricular[] = Array.isArray(student.extracurriculars)
+    ? (student.extracurriculars as Extracurricular[])
+    : [];
+  const honorsAwards: HonorAward[] = Array.isArray(student.honors_awards)
+    ? (student.honors_awards as HonorAward[])
+    : [];
+  const essayList: Essay[] = Array.isArray(essays) ? (essays as Essay[]) : [];
+  const collegeItems: CollegeListItem[] = Array.isArray(collegeList)
+    ? (collegeList as CollegeListItem[])
+    : [];
+  const geographicPrefs: string[] = Array.isArray(student.geographic_preferences)
+    ? (student.geographic_preferences as string[])
+    : [];
 
   return (
     <div className="space-y-6">
@@ -543,10 +560,10 @@ export default async function AdminStudentDetailPage({
       </Section>
 
       {/* Geographic Preferences */}
-      {student.geographic_preferences?.length > 0 && (
+      {geographicPrefs.length > 0 && (
         <Section title="Geographic Preferences" icon={MapPin}>
           <div className="flex flex-wrap gap-2">
-            {student.geographic_preferences.map((pref: string) => (
+            {geographicPrefs.map((pref) => (
               <span
                 key={pref}
                 className="rounded-full border bg-muted/50 px-3 py-1 text-xs font-medium"
