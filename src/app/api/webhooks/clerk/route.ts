@@ -2,6 +2,7 @@ import { headers } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { Webhook } from 'svix';
 import { logger } from '@/lib/logger';
+import { createAdminSupabaseClient } from '@/lib/db/supabase-admin';
 
 interface ClerkWebhookEvent {
   type: string;
@@ -12,6 +13,7 @@ interface ClerkWebhookEvent {
     last_name: string | null;
     image_url: string | null;
     public_metadata: Record<string, unknown>;
+    deleted?: boolean;
   };
 }
 
@@ -50,41 +52,70 @@ export async function POST(req: Request) {
   }
 
   const { type, data } = event;
+  const supabase = createAdminSupabaseClient();
 
   logger.info({ type, userId: data.id }, 'Clerk webhook received');
 
   switch (type) {
     case 'user.created': {
-      // TODO: Create profile in Supabase
       const email = data.email_addresses[0]?.email_address ?? '';
       const fullName = [data.first_name, data.last_name].filter(Boolean).join(' ') || 'User';
+      const role = (data.public_metadata?.role as string) ?? 'student';
 
-      logger.info(
-        { email, fullName, clerkUserId: data.id },
-        'New user created - syncing to Supabase',
-      );
+      const { error } = await supabase.from('profiles').insert({
+        clerk_user_id: data.id,
+        email,
+        full_name: fullName,
+        avatar_url: data.image_url,
+        role,
+      });
 
-      // TODO: Supabase insert
-      // await supabase.from('profiles').insert({
-      //   clerk_user_id: data.id,
-      //   email,
-      //   full_name: fullName,
-      //   avatar_url: data.image_url,
-      //   role: data.public_metadata.role ?? 'student',
-      // });
+      if (error) {
+        logger.error({ error, clerkUserId: data.id }, 'Failed to create profile in Supabase');
+        return NextResponse.json({ error: 'Failed to sync user' }, { status: 500 });
+      }
 
+      logger.info({ email, fullName, clerkUserId: data.id }, 'Profile created in Supabase');
       break;
     }
+
     case 'user.updated': {
-      logger.info({ clerkUserId: data.id }, 'User updated - syncing to Supabase');
-      // TODO: Supabase update
+      const email = data.email_addresses[0]?.email_address ?? '';
+      const fullName = [data.first_name, data.last_name].filter(Boolean).join(' ') || 'User';
+      const role = (data.public_metadata?.role as string) ?? undefined;
+
+      const updates: Record<string, unknown> = {
+        email,
+        full_name: fullName,
+        avatar_url: data.image_url,
+      };
+      if (role) updates.role = role;
+
+      const { error } = await supabase
+        .from('profiles')
+        .update(updates)
+        .eq('clerk_user_id', data.id);
+
+      if (error) {
+        logger.error({ error, clerkUserId: data.id }, 'Failed to update profile in Supabase');
+        return NextResponse.json({ error: 'Failed to sync user update' }, { status: 500 });
+      }
+
+      logger.info({ clerkUserId: data.id }, 'Profile updated in Supabase');
       break;
     }
+
     case 'user.deleted': {
-      logger.info({ clerkUserId: data.id }, 'User deleted - removing from Supabase');
-      // TODO: Supabase delete (soft or hard based on policy)
+      const { error } = await supabase.from('profiles').delete().eq('clerk_user_id', data.id);
+
+      if (error) {
+        logger.error({ error, clerkUserId: data.id }, 'Failed to delete profile from Supabase');
+      } else {
+        logger.info({ clerkUserId: data.id }, 'Profile deleted from Supabase');
+      }
       break;
     }
+
     default:
       logger.info({ type }, 'Unhandled webhook event type');
   }

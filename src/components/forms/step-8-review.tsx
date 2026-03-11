@@ -3,6 +3,9 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { step8Schema } from '@/lib/validators/onboarding-steps-7-8';
+import type { Step1Data, Step2Data, Step3Data } from '@/lib/validators/onboarding';
+import type { Step4Data, Step5Data, Step6Data } from '@/lib/validators/onboarding-steps-4-6';
+import type { Step7Data, Step8Data } from '@/lib/validators/onboarding-steps-7-8';
 import { FormField } from './form-field';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -11,11 +14,13 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Loader2, CheckCircle2, Pencil } from 'lucide-react';
 import { useState } from 'react';
 import { completeOnboarding } from '@/app/onboarding/actions';
+import { trpc } from '@/lib/trpc/client';
 
 export function Step8Review() {
   const { data, updateStep, isSaving, setIsSaving } = useOnboarding();
   const router = useRouter();
   const [submitted, setSubmitted] = useState(false);
+  const onboardingMutation = trpc.onboarding.complete.useMutation();
 
   const { register, handleSubmit, watch } = useForm({
     resolver: zodResolver(step8Schema),
@@ -38,9 +43,24 @@ export function Step8Review() {
     setError(null);
     updateStep('step8', values);
 
-    // TODO: Submit all data to Supabase via tRPC
+    try {
+      await onboardingMutation.mutateAsync({
+        step1: data.step1 as Step1Data,
+        step2: data.step2 as Step2Data,
+        step3: data.step3 as Step3Data,
+        step4: data.step4 as Step4Data,
+        step5: data.step5 as Step5Data,
+        step6: data.step6 as Step6Data,
+        step7: data.step7 as Step7Data,
+        step8: values as Step8Data,
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to save profile';
+      setError(message);
+      setIsSaving(false);
+      return;
+    }
 
-    // Mark onboarding as complete in Clerk publicMetadata
     const result = await completeOnboarding();
 
     if (result.error) {
@@ -49,7 +69,6 @@ export function Step8Review() {
       return;
     }
 
-    // Clear wizard sessionStorage since onboarding is done
     try {
       sessionStorage.removeItem('onboarding-data');
     } catch {

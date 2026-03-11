@@ -1,6 +1,7 @@
 'use client';
 
 import { ClerkProvider } from '@clerk/nextjs';
+import { TRPCProvider } from '@/lib/trpc/provider';
 import { type ReactNode } from 'react';
 
 interface ProvidersProps {
@@ -25,7 +26,7 @@ export function Providers({ children, locale }: ProvidersProps) {
       afterSignOutUrl="/"
       localization={locale && locale !== 'en' ? clerkLocalization[locale] : undefined}
     >
-      {children}
+      <TRPCProvider>{children}</TRPCProvider>
     </ClerkProvider>
   );
 }

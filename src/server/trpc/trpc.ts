@@ -1,31 +1,34 @@
 import { initTRPC, TRPCError } from '@trpc/server';
 import superjson from 'superjson';
 import { ZodError } from 'zod';
+import { auth } from '@clerk/nextjs/server';
 import { createRequestLogger } from '@/lib/logger';
 import { generateCorrelationId } from '@/lib/utils';
+import { createAdminSupabaseClient } from '@/lib/db/supabase-admin';
 
-/**
- * Context type for tRPC procedures.
- * Will be extended with Clerk auth and Supabase client.
- */
 export interface Context {
   correlationId: string;
   userId: string | null;
   userRole: 'student' | 'parent' | 'admin' | null;
 }
 
-/**
- * Create context for each tRPC request.
- */
 export async function createContext(): Promise<Context> {
   const correlationId = generateCorrelationId();
 
-  // TODO: Extract userId and userRole from Clerk session
-  return {
-    correlationId,
-    userId: null,
-    userRole: null,
-  };
+  try {
+    const { userId, sessionClaims } = await auth();
+
+    if (!userId) {
+      return { correlationId, userId: null, userRole: null };
+    }
+
+    const metadata = sessionClaims?.metadata as Record<string, unknown> | undefined;
+    const userRole = (metadata?.role as Context['userRole']) ?? 'student';
+
+    return { correlationId, userId, userRole };
+  } catch {
+    return { correlationId, userId: null, userRole: null };
+  }
 }
 
 const t = initTRPC.context<Context>().create({
@@ -63,9 +66,6 @@ const loggerMiddleware = t.middleware(async ({ path, type, next, ctx }) => {
   return result;
 });
 
-/**
- * Auth middleware - requires authenticated user.
- */
 const authMiddleware = t.middleware(async ({ ctx, next }) => {
   if (!ctx.userId) {
     throw new TRPCError({
@@ -84,8 +84,38 @@ const authMiddleware = t.middleware(async ({ ctx, next }) => {
 });
 
 /**
- * Admin middleware - requires admin role.
+ * Resolves Clerk user → Supabase profile and provides a Supabase admin client.
+ * Use `userProcedure` for any operation that needs DB access to user-scoped data.
  */
+const withProfileMiddleware = t.middleware(async ({ ctx, next }) => {
+  if (!ctx.userId) {
+    throw new TRPCError({ code: 'UNAUTHORIZED' });
+  }
+
+  const supabase = createAdminSupabaseClient();
+  const { data: profile, error } = await supabase
+    .from('profiles')
+    .select('id, role, onboarding_completed')
+    .eq('clerk_user_id', ctx.userId)
+    .single();
+
+  if (error || !profile) {
+    throw new TRPCError({
+      code: 'NOT_FOUND',
+      message: 'User profile not found. Please complete signup.',
+    });
+  }
+
+  return next({
+    ctx: {
+      ...ctx,
+      profileId: profile.id as string,
+      onboardingCompleted: profile.onboarding_completed as boolean,
+      supabase,
+    },
+  });
+});
+
 const adminMiddleware = t.middleware(async ({ ctx, next }) => {
   if (ctx.userRole !== 'admin') {
     throw new TRPCError({
@@ -96,10 +126,13 @@ const adminMiddleware = t.middleware(async ({ ctx, next }) => {
   return next({ ctx });
 });
 
-// Export reusable router and procedure helpers
 export const router = t.router;
 export const publicProcedure = t.procedure.use(loggerMiddleware);
 export const protectedProcedure = t.procedure.use(loggerMiddleware).use(authMiddleware);
+export const userProcedure = t.procedure
+  .use(loggerMiddleware)
+  .use(authMiddleware)
+  .use(withProfileMiddleware);
 export const adminProcedure = t.procedure
   .use(loggerMiddleware)
   .use(authMiddleware)
