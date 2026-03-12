@@ -1,6 +1,14 @@
 import { UserButton } from '@clerk/nextjs';
 import { currentUser } from '@clerk/nextjs/server';
-import { GraduationCap, LayoutDashboard, School, Sun, Users, type LucideIcon } from 'lucide-react';
+import {
+  GraduationCap,
+  LayoutDashboard,
+  School,
+  Sun,
+  Users,
+  Gauge,
+  type LucideIcon,
+} from 'lucide-react';
 import Link from 'next/link';
 
 interface NavItem {
@@ -11,6 +19,7 @@ interface NavItem {
 
 const studentNavItems: NavItem[] = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/dashboard/student/readiness', label: 'Readiness', icon: Gauge },
   { href: '/universities', label: 'Universities', icon: School },
   { href: '/dashboard/student/bright-futures', label: 'Bright Futures', icon: Sun },
 ];

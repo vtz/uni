@@ -126,3 +126,16 @@ export interface HonorAward {
   level: 'school' | 'regional' | 'state' | 'national' | 'international';
   year: number;
 }
+
+export interface ReadinessSnapshot {
+  id: string;
+  student_id: string;
+  overall_score: number;
+  academic_score: number;
+  activities_score: number;
+  progress_score: number;
+  financial_score: number;
+  breakdown: Record<string, unknown>;
+  snapshot_date: string;
+  created_at: string;
+}

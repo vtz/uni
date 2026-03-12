@@ -8,6 +8,7 @@ import {
   MessageSquare,
   TrendingUp,
 } from 'lucide-react';
+import { ReadinessCard } from './readiness-card';
 
 const quickActions = [
   {
@@ -75,6 +76,8 @@ export default async function StudentDashboard() {
         </p>
       </div>
 
+      <ReadinessCard />
+
       {/* Quick Actions */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {quickActions.map((action) => (
@@ -91,22 +94,6 @@ export default async function StudentDashboard() {
               <p className="mt-0.5 text-sm text-muted-foreground">{action.description}</p>
             </div>
           </a>
-        ))}
-      </div>
-
-      {/* Stats placeholder */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          { label: 'Schools on List', value: '0', sub: 'of 13 FL universities' },
-          { label: 'Essays', value: '0', sub: 'drafts in progress' },
-          { label: 'Tasks Due', value: '0', sub: 'this week' },
-          { label: 'Profile', value: '0%', sub: 'complete' },
-        ].map((stat) => (
-          <div key={stat.label} className="rounded-xl border bg-card p-5 shadow-sm">
-            <p className="text-sm text-muted-foreground">{stat.label}</p>
-            <p className="mt-1 text-3xl font-bold">{stat.value}</p>
-            <p className="mt-0.5 text-xs text-muted-foreground">{stat.sub}</p>
-          </div>
         ))}
       </div>
     </div>
