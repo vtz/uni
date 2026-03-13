@@ -2,6 +2,7 @@
 
 import { ClerkProvider } from '@clerk/nextjs';
 import { TRPCProvider } from '@/lib/trpc/provider';
+import { FeatureFlagProvider } from '@/components/feature-flags/feature-flag-provider';
 import { type ReactNode } from 'react';
 
 interface ProvidersProps {
@@ -26,7 +27,9 @@ export function Providers({ children, locale }: ProvidersProps) {
       afterSignOutUrl="/"
       localization={locale && locale !== 'en' ? clerkLocalization[locale] : undefined}
     >
-      <TRPCProvider>{children}</TRPCProvider>
+      <TRPCProvider>
+        <FeatureFlagProvider>{children}</FeatureFlagProvider>
+      </TRPCProvider>
     </ClerkProvider>
   );
 }

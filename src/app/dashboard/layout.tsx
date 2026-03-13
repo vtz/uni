@@ -7,6 +7,8 @@ import {
   Sun,
   Users,
   Gauge,
+  Flag,
+  Newspaper,
   type LucideIcon,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -27,6 +29,8 @@ const studentNavItems: NavItem[] = [
 const adminNavItems: NavItem[] = [
   { href: '/dashboard/admin', label: 'All Students', icon: Users },
   { href: '/universities', label: 'Universities', icon: School },
+  { href: '/dashboard/admin/blog', label: 'Blog', icon: Newspaper },
+  { href: '/dashboard/admin/feature-flags', label: 'Feature Flags', icon: Flag },
 ];
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {

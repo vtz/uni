@@ -10,7 +10,11 @@ import {
   Sparkles,
   BookOpen,
   School,
+  Newspaper,
 } from 'lucide-react';
+import { getFeatureFlags, evaluateFlag } from '@/lib/feature-flags';
+import { createAdminSupabaseClient } from '@/lib/db/supabase-admin';
+import { TestimonialsSection } from '@/components/testimonials/testimonials-section';
 
 const features = [
   {
@@ -42,6 +46,10 @@ export default async function Home() {
   const user = await currentUser();
   const isSignedIn = !!user;
 
+  const supabase = createAdminSupabaseClient();
+  const flags = await getFeatureFlags(supabase);
+  const showTestimonials = evaluateFlag(flags, 'testimonials');
+
   return (
     <div className="flex min-h-screen flex-col">
       {/* Hero */}
@@ -66,6 +74,13 @@ export default async function Home() {
             >
               <BookOpen className="h-4 w-4" />
               Glossary
+            </Link>
+            <Link
+              href="/blog"
+              className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Newspaper className="h-4 w-4" />
+              Blog
             </Link>
           </div>
           {isSignedIn ? (
@@ -165,7 +180,7 @@ export default async function Home() {
       {/* Quick Links */}
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Link
               href="/universities"
               className="group flex items-center gap-4 rounded-xl border p-6 transition-all hover:border-primary hover:shadow-md"
@@ -193,6 +208,19 @@ export default async function Home() {
               <ArrowRight className="ml-auto h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
             </Link>
             <Link
+              href="/blog"
+              className="group flex items-center gap-4 rounded-xl border p-6 transition-all hover:border-primary hover:shadow-md"
+            >
+              <div className="rounded-lg bg-amber-50 p-3 dark:bg-amber-950">
+                <Newspaper className="h-6 w-6 text-amber-600" />
+              </div>
+              <div>
+                <h3 className="font-semibold group-hover:text-primary">Blog</h3>
+                <p className="text-sm text-muted-foreground">Tips & success stories</p>
+              </div>
+              <ArrowRight className="ml-auto h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+            </Link>
+            <Link
               href="/onboarding/step/1"
               className="group flex items-center gap-4 rounded-xl border p-6 transition-all hover:border-primary hover:shadow-md"
             >
@@ -208,6 +236,9 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {/* Testimonials (feature-flagged) */}
+      {showTestimonials && <TestimonialsSection />}
 
       {/* CTA */}
       <section className="py-24">
@@ -250,6 +281,9 @@ export default async function Home() {
               </Link>
               <Link href="/glossary" className="transition-colors hover:text-foreground">
                 Glossary
+              </Link>
+              <Link href="/blog" className="transition-colors hover:text-foreground">
+                Blog
               </Link>
               <Link
                 href={isSignedIn ? '/dashboard' : '/sign-in'}
